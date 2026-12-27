@@ -5,8 +5,8 @@
 // [Decimal.Quo] and [Decimal.Round] lose digits, and both are told how many places to keep and how to round.
 //
 // The scale is kept as written: 1.50 is written back as "1.50". [Decimal.Normalize] drops the trailing zeros.
-// Two numbers of the same value and different scales are equal under [Decimal.Equal] and [Decimal.Cmp] but not
-// under the operator ==, which must not be used on this type.
+// Two numbers of the same value and different scales are equal under [Decimal.Equal] and [Decimal.Cmp]. The
+// operator == does not compile on this type, and a Decimal cannot be the key of a map; its String can.
 //
 // Values are immutable and safe for concurrent use. The zero value is 0.
 //

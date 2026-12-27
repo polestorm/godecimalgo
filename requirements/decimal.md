@@ -15,3 +15,4 @@ Status: przyjęte
 | DEC-009 | W JSON liczba jest tekstem i wraca bez straty; zły tekst nie zmienia zmiennej. |
 | DEC-010 | Dzielenie przez zero i ujemna skala to panika. |
 | DEC-011 | Działania na liczbach mieszczących się w `int64` nie przydzielają pamięci. |
+| DEC-012 | Operator `==` na liczbach się nie kompiluje; ta sama wartość z tą samą skalą ma jedną reprezentację, także dla `reflect.DeepEqual`. |

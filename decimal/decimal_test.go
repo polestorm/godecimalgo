@@ -6,6 +6,7 @@ import (
 	"math"
 	"math/big"
 	"math/rand/v2"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -27,7 +28,7 @@ func TestParse(t *testing.T) {
 		check(t, d)
 	}
 	for _, in := range []string{"", "-", "+", ".", "-.", "1e5", "1,5", "--1", "1.-5", "1.2.3", " 1", "1 ", "abc", "٣", "0x1", "1_0"} {
-		if d, err := Parse(in); !errors.Is(err, ErrSyntax) || d != (Decimal{}) {
+		if d, err := Parse(in); !errors.Is(err, ErrSyntax) || !reflect.DeepEqual(d, Decimal{}) {
 			t.Errorf("Parse(%q) = %s, %v; want ErrSyntax", in, d, err)
 		}
 	}
@@ -154,6 +155,30 @@ func TestImmutable(t *testing.T) {
 	}
 	if one.Int64() != 1 {
 		t.Error("the shared constant changed")
+	}
+}
+
+// Operator == na liczbach się nie kompiluje, a reflect.DeepEqual widzi tę samą wartość z tą samą skalą jako
+// równą niezależnie od drogi, którą powstała.
+// REQ: DEC-012
+func TestComparison(t *testing.T) {
+	if reflect.TypeFor[Decimal]().Comparable() {
+		t.Error("Decimal is comparable with ==")
+	}
+	p := MustParse
+	for _, c := range [][2]Decimal{
+		{p("9223372036854775808").Sub(p("1")), p("9223372036854775807")},
+		{p("9223372036854775807").Add(p("1")), p("9223372036854775808")},
+		{p("9223372036854775808").Neg(), p("-9223372036854775808")},
+		{p("92233720368547758080").Quo(p("10"), 0, HalfAway), p("9223372036854775808")},
+		{NewBig(big.NewInt(5), 1), New(5, 1)},
+	} {
+		if !reflect.DeepEqual(c[0], c[1]) {
+			t.Errorf("%s has two representations", c[0])
+		}
+	}
+	if reflect.DeepEqual(p("1.5"), p("1.50")) {
+		t.Error("the scale is lost")
 	}
 }
 

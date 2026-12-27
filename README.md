@@ -40,7 +40,8 @@ third := decimal.New(10, 0).Quo(decimal.New(3, 0), 4, decimal.HalfAway)     // 3
 cents, ok := net.Units(2)                                                   // 5970, true
 ```
 
-Compare with `Equal` or `Cmp`, never with `==`: 1.5 and 1.50 are equal numbers with different scales.
+Compare with `Equal` or `Cmp`: 1.5 and 1.50 are equal numbers with different scales. `==` does not compile, and a
+`Decimal` cannot be the key of a map.
 
 The package sets no limit on the length of a number. Check the length of untrusted text before `Parse`, and the
 number of places a user can choose before `Round` and `Quo`.

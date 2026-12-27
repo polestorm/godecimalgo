@@ -10,6 +10,9 @@ import (
 
 // Decimal is an exact decimal number. The zero value is 0.
 type Decimal struct {
+	// Dwie równe liczby spoza int64 mają różne wskaźniki, więc == dawałoby zły wynik; to pole sprawia, że się
+	// nie kompiluje. Stoi na początku, bo na końcu powiększałoby strukturę.
+	_ [0]func()
 	// small to współczynnik, gdy mieści się w int64; wtedy i tylko wtedy large jest nil. Jedna wartość
 	// z daną skalą ma więc jedną reprezentację.
 	small int64

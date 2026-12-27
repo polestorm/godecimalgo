@@ -18,7 +18,9 @@ slogic liczył do 200 cyfr, a pole sform mieściło współczynnik `int64`, wię
    danej skali wartość ma jedną reprezentację. Odrzucone: samo `int64` (za krótkie dla slogic, XSD i XPath) i samo
    `big.Int` (przydział pamięci przy każdej kwocie).
 2. **[P] Skala zostaje, jak ją zapisano.** Faktura i kurs NBP potrzebują `1.50`; kto chce najkrótszego zapisu, woła
-   `Normalize`. Dlatego porównuje się przez `Equal` i `Cmp`, nie przez `==`.
+   `Normalize`. Dlatego porównuje się przez `Equal` i `Cmp`. `==` nie kompiluje się (pole `[0]func()`),
+   bo dla liczb spoza `int64` porównywałoby wskaźniki; zgłosiła to sesja SFORM 2026-12-27. Koszt: liczba nie może
+   być kluczem mapy.
 3. **[P] Cyfry gubi tylko `Quo` i `Round`**, a wywołujący podaje liczbę miejsc i sposób zaokrąglenia: połówka od
    zera, połówka do parzystej, obcięcie. Domyślnego sposobu nie ma. Następny dochodzi, gdy pojawi się odbiorca.
 4. **[P] `Parse` czyta zapis `xs:decimal`**: znak, cyfry, kropka; `5.` i `.5` są poprawne. Przecinek, odstępy
