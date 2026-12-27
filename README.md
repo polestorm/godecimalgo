@@ -48,7 +48,8 @@ number of places a user can choose before `Round` and `Quo`.
 
 ## Status
 
-Not released yet. In 0.x the API may change. The tests cover every statement and check each operation against
+The latest version is v0.1.0, with a signed tag. In 0.x the API may change. Each of the two fuzzers ran for 24 core
+hours on the released code (4 hours of wall time on 6 processes) without a finding. The tests cover every statement and check each operation against
 `math/big.Rat`; see [docs/testing.md](docs/testing.md) and [docs/test-log.md](docs/test-log.md).
 
 ## The test corpus
