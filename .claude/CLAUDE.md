@@ -6,7 +6,6 @@ Wspólny typ dziesiętny rodziny go*go. Obowiązują reguły wspólne z `~/.clau
   podatność na błędy to tak, wprowadź”).
 - Moduł leży na samym dole rodziny: nie ma i nie dostanie zależności.
 - Reguły jednego odbiorcy (limit cyfr, przecinek, liczba miejsc po dzieleniu) zostają u odbiorcy (ADR 0001).
-- W katalogu nadrzędnym leży `go.work`, który nie zna tego modułu: polecenia uruchamiamy z `GOWORK=off`.
 
 ## Odstępstwa od reguł wspólnych
 

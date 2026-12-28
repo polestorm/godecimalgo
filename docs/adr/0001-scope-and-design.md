@@ -27,7 +27,10 @@ slogic liczył do 200 cyfr, a pole sform mieściło współczynnik `int64`, wię
    i grupowanie czyta odbiorca, bo zależą od języka i miejsca.
 5. **[P] Biblioteka nie ma limitu cyfr**; limit należy do odbiorcy (slogic 200, XPath 4096). README i opis pakietu
    mówią, co sprawdzić przy obcym wejściu.
-6. **[P] Błąd programisty to panika**: dzielenie przez zero, ujemna skala. Zły tekst to `ErrSyntax`.
+6. **[P] Błąd programisty to panika**: dzielenie przez zero, ujemna skala. Zły tekst to `ErrSyntax`. Od
+   2026-12-28 także sposób zaokrąglenia spoza stałych (wcześniej `Round` działał dla niego jak obcięcie, a `Quo`
+   raz jak obcięcie, raz jak połówka od zera) i skala, która nie mieści się w `int` (wcześniej `Mul` dawał skalę
+   ujemną); obie usterki wskazał przegląd kodu 2026-12-28. Bardzo dużej liczby miejsc nie ograniczamy (pkt 5).
 7. **[P] Bez porównania z konkurencją.** Moduł jest mały i powstał dla rodziny; README podaje cechy bez medali
    i bez liczb.
 

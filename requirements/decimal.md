@@ -13,6 +13,6 @@ Status: przyjęte
 | DEC-007 | `Units`, `Int64` i `Unscaled` mówią, kiedy wynik nie jest dokładny albo się nie mieści. |
 | DEC-008 | Liczba nie zmienia się po utworzeniu, także przez `big.Int`, który przyjęła albo oddała. |
 | DEC-009 | W JSON liczba jest tekstem i wraca bez straty; zły tekst nie zmienia zmiennej. |
-| DEC-010 | Dzielenie przez zero i ujemna skala to panika. |
+| DEC-010 | Dzielenie przez zero, ujemna skala, sposób zaokrąglenia spoza stałych `Rounding` i skala, która nie mieści się w `int`, to panika. |
 | DEC-011 | Działania na liczbach mieszczących się w `int64` nie przydzielają pamięci. |
 | DEC-012 | Operator `==` na liczbach się nie kompiluje; ta sama wartość z tą samą skalą ma jedną reprezentację, także dla `reflect.DeepEqual`. |

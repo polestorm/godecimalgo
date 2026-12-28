@@ -2,6 +2,7 @@ package decimal
 
 import (
 	"errors"
+	"math"
 	"math/big"
 	"math/bits"
 	"strconv"
@@ -52,6 +53,21 @@ func checkScale(scale int) {
 	if scale < 0 {
 		panic("decimal: negative scale")
 	}
+}
+
+// checkRounding odrzuca wartość spoza stałych: inaczej Round i Quo różniłyby się dla niej po cichu.
+func checkRounding(r Rounding) {
+	if r > Truncate {
+		panic("decimal: unknown rounding")
+	}
+}
+
+// addScales dodaje dwie skale nieujemne; przepełnienie int dałoby skalę ujemną.
+func addScales(a, b int) int {
+	if a > math.MaxInt-b {
+		panic("decimal: scale overflow")
+	}
+	return a + b
 }
 
 // fromBig przejmuje c: wywołujący już go nie zmienia.
@@ -190,9 +206,9 @@ func (d Decimal) Add(e Decimal) Decimal {
 // Sub returns d - e, with the larger of the two scales.
 func (d Decimal) Sub(e Decimal) Decimal { return d.Add(e.Neg()) }
 
-// Mul returns d × e; the scale is the sum of the two scales.
+// Mul returns d × e; the scale is the sum of the two scales. It panics when the sum does not fit an int.
 func (d Decimal) Mul(e Decimal) Decimal {
-	scale := d.scale + e.scale
+	scale := addScales(d.scale, e.scale)
 	if d.large == nil && e.large == nil {
 		if c, ok := mul(d.small, e.small); ok {
 			return Decimal{small: c, scale: scale}
@@ -201,14 +217,16 @@ func (d Decimal) Mul(e Decimal) Decimal {
 	return fromBig(new(big.Int).Mul(d.coef(), e.coef()), scale)
 }
 
-// Quo returns d ÷ e with exactly places digits after the point. It panics when e is 0 or places is negative.
+// Quo returns d ÷ e with exactly places digits after the point. It panics when e is 0, places is negative, r is
+// not one of the constants of [Rounding], or places plus the scale of e does not fit an int.
 func (d Decimal) Quo(e Decimal, places int, r Rounding) Decimal {
 	checkScale(places)
+	checkRounding(r)
 	if e.IsZero() {
 		panic("decimal: division by zero")
 	}
 	num, den := d.coef(), e.coef()
-	if shift := places + e.scale - d.scale; shift >= 0 {
+	if shift := addScales(places, e.scale) - d.scale; shift >= 0 {
 		num = new(big.Int).Mul(num, pow10(shift))
 	} else {
 		den = new(big.Int).Mul(den, pow10(-shift))
@@ -217,13 +235,18 @@ func (d Decimal) Quo(e Decimal, places int, r Rounding) Decimal {
 }
 
 // Round returns d with exactly places digits after the point, adding zeros when it has fewer. A negative number
-// of places rounds to tens, hundreds and so on: 1250 at -2 is 1300; the scale of the result is then 0.
+// of places rounds to tens, hundreds and so on: 1250 at -2 is 1300; the scale of the result is then 0. It panics
+// when r is not one of the constants of [Rounding] or the scale minus places does not fit an int.
 func (d Decimal) Round(places int, r Rounding) Decimal {
+	checkRounding(r)
 	if places >= d.scale {
 		if c, ok := d.smallAt(places); ok {
 			return Decimal{small: c, scale: places}
 		}
 		return fromBig(d.at(places), places)
+	}
+	if places < 0 && d.scale > math.MaxInt+places { // d.scale - places nie mieści się w int
+		panic("decimal: scale overflow")
 	}
 	drop := d.scale - places
 	var c *big.Int

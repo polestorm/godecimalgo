@@ -201,11 +201,18 @@ func TestText(t *testing.T) {
 // REQ: DEC-010
 func TestPanics(t *testing.T) {
 	for name, f := range map[string]func(){
-		"scale":     func() { New(1, -1) },
-		"big scale": func() { NewBig(big.NewInt(1), -1) },
-		"zero":      func() { New(1, 0).Quo(New(0, 2), 2, HalfAway) },
-		"places":    func() { New(1, 0).Quo(New(1, 0), -1, HalfAway) },
-		"units":     func() { New(1, 0).Units(-1) },
+		"scale":                    func() { New(1, -1) },
+		"big scale":                func() { NewBig(big.NewInt(1), -1) },
+		"zero":                     func() { New(1, 0).Quo(New(0, 2), 2, HalfAway) },
+		"places":                   func() { New(1, 0).Quo(New(1, 0), -1, HalfAway) },
+		"units":                    func() { New(1, 0).Units(-1) },
+		"rounding":                 func() { New(25, 1).Round(0, Rounding(9)) },
+		"rounding, no digits lost": func() { New(25, 1).Round(3, Rounding(9)) },
+		"quo rounding":             func() { New(1, 0).Quo(New(8, 0), 2, Rounding(9)) },
+		"mul scale":                func() { New(1, math.MaxInt).Mul(New(1, 1)) },
+		"quo scale":                func() { New(1, 0).Quo(New(1, 1), math.MaxInt, HalfAway) },
+		"round scale":              func() { New(1, 1).Round(math.MinInt, HalfAway) },
+		"round scale, max":         func() { New(1, math.MaxInt).Round(-1, HalfAway) },
 	} {
 		func() {
 			defer func() {
