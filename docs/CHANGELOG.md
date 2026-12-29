@@ -3,7 +3,7 @@
 Versions follow semantic versioning. In 0.x the API may change; an incompatible change needs a decision record in
 `docs/adr/`. Release tags are signed from the first one on.
 
-## Unreleased
+## v0.1.1 (2026-12-29)
 
 - `Quo` and `Round` panic on a `Rounding` that is not one of the constants; before, they rounded it
   inconsistently.

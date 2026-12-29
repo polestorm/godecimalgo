@@ -48,8 +48,8 @@ number of places a user can choose before `Round` and `Quo`.
 
 ## Status
 
-The latest version is v0.1.0, with a signed tag. In 0.x the API may change. Each of the two fuzzers ran for 24 core
-hours on the released code (4 hours of wall time on 6 processes) without a finding. The tests cover every statement and check each operation against
+The latest version is v0.1.1, with a signed tag. In 0.x the API may change. Each of the two fuzzers ran for 24 core
+hours on the released code (4 hours of wall time on 6 processes, the longest run) without a finding. The tests cover every statement and check each operation against
 `math/big.Rat`; see [docs/testing.md](docs/testing.md) and [docs/test-log.md](docs/test-log.md).
 
 ## The test corpus
@@ -64,8 +64,8 @@ Nothing is compared or measured; the reason is under "Why godecimalgo".
 ## Documentation
 
 - decisions: [docs/adr/0001-scope-and-design.md](docs/adr/0001-scope-and-design.md),
-  [docs/adr/0002-adoption.md](docs/adr/0002-adoption.md) (in Polish)
-- requirements: [requirements/](requirements/README.md) (in Polish)
+  [docs/adr/0002-adoption.md](docs/adr/0002-adoption.md)
+- requirements: [requirements/](requirements/README.md)
 - errors: [docs/errors.md](docs/errors.md); changes: [docs/CHANGELOG.md](docs/CHANGELOG.md)
 - what we read and what we do not: [docs/provenance.md](docs/provenance.md)
 
