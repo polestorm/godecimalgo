@@ -1,9 +1,9 @@
-# Plan
+# Roadmap
 
-| # | Etap | Stan |
+| # | Stage | State |
 |---|---|---|
-| 0 | Pakiet `decimal`, testy, fuzzery, dokumenty | zrobione 2026-12-27 |
-| 1 | Próba u odbiorców: goslogicgo na gałęzi, gosformgo na kopii | zrobione 2026-12-27 |
-| 2 | Kampania fuzzingu na kandydacie | zrobione 2026-12-27, bez znalezisk ([test-log.md](test-log.md)) |
-| 3 | Repozytorium zdalne i podpisany tag v0.1.0 | zrobione 2026-12-27 |
-| 4 | Przejście goslogicgo i gosformgo, potem goeinvoicego i gonbpratesgo | w toku |
+| 0 | Package `decimal`, tests, fuzzers, documents | done 2026-12-27 |
+| 1 | Trial with the users: goslogicgo on a branch, gosformgo on a copy | done 2026-12-27 |
+| 2 | Fuzzing campaign on the candidate | done 2026-12-27, no findings ([test-log.md](test-log.md)) |
+| 3 | Remote repository and signed tag v0.1.0 | done 2026-12-27 |
+| 4 | Move goslogicgo and gosformgo over, then goeinvoicego and gonbpratesgo | in progress |

@@ -1,12 +1,15 @@
 # godecimalgo
 
-Wspólny typ dziesiętny rodziny go*go. Obowiązują reguły wspólne z `~/.claude/CLAUDE.md` (nie powtarzamy ich tutaj).
+The shared decimal type of the go*go family. The shared rules in `~/.claude/CLAUDE.md` apply (not repeated here).
 
-- Założony 2026-12-27 przez sesję SLOGIC za zgodą właściciela („jeżeli to pomoże w spełnieniu DRY oraz zmniejszy
-  podatność na błędy to tak, wprowadź”).
-- Moduł leży na samym dole rodziny: nie ma i nie dostanie zależności.
-- Reguły jednego odbiorcy (limit cyfr, przecinek, liczba miejsc po dzieleniu) zostają u odbiorcy (ADR 0001).
+- Founded on 2026-12-27 by the SLOGIC session with the owner's consent ("if it helps meet DRY and makes errors less
+  likely, then yes, introduce it", translated from Polish).
+- The module sits at the very bottom of the family: it has no dependencies and will get none.
+- Rules of a single user (limit of digits, decimal comma, number of places after division) stay with that user
+  (ADR 0001).
 
-## Odstępstwa od reguł wspólnych
+## Departures from the shared rules
 
-- Bez tabeli porównania z konkurencją i bez `docs/methodology.md` (ADR 0001 pkt 7, propozycja).
+- No comparison table with competitors and no `docs/methodology.md` (ADR 0001 item 7, proposal).
+- Everything is in English: documents, decision records, requirements, internal comments and this file (owner's
+  decision of 2026-12-29, ADR 0001 item 8). New text is written in English from the start.

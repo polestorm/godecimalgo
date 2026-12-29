@@ -1,17 +1,17 @@
-# ADR 0002: kto w rodzinie ma z tego korzystać
+# ADR 0002: who in the family should use it
 
-Status: propozycja [P]. Data: 2026-12-27. Stan sprawdzony w kodzie tego dnia; każde przejście to osobna decyzja
-w repozytorium odbiorcy.
+Status: proposal [P]. Date: 2026-12-27. State checked in the code that day; each move is a separate decision in the
+user's repository.
 
-| Moduł | Co ma dziś | Ocena |
+| Module | What it has today | Assessment |
 |---|---|---|
-| goslogicgo | `run.Decimal`, `big.Int`, 174 wiersze | **tak**, przygotowane na lokalnej gałęzi `godecimalgo`; testy przechodzą |
-| gosformgo | `sform.Decimal`, `int64`, 167 wierszy, publiczne API | **tak**, razem z goslogicgo; to usuwa błąd na styku. Próba na kopii: zawodzą tylko testy dawnego limitu i zakazu zależności |
-| goeinvoicego | `en16931.Decimal`, `int64`, 127 wierszy | **tak**, przed pierwszym wydaniem: `Units`, `Equal`, `Scale` mają tu odpowiedniki; limit 18 cyfr trzeba zostawić przy czytaniu |
-| gonbpratesgo | `nbprates.Decimal`, `int64`, 114 wierszy | **tak**, przed pierwszym wydaniem; przecinek i limit 8 miejsc zostają przy czytaniu |
-| goksefgo (`controls/`) | przeliczenie waluty w `toPLN` na `big.Int` | **tak, przy okazji** innej pracy: `Mul` i `Round` |
-| goxsdgo | `internal/datatypes`, 275 wierszy, ta sama budowa | **może**: typ jest wewnętrzny i strojony; tylko gdy pomiar walidacji nie pokaże straty |
-| goxpath3go | `xpath3.dec`, 271 wierszy, limit 4096 cyfr | **może**, po goxsdgo; trzeba dodać zaokrąglenie połówki w górę (`fn:round`) |
-| gopasgo | `Currency` | **nie**: to typ Delphi o 4 miejscach i własnym przepełnieniu |
-| goxsltgo | `format-number` | **nie**: XSLT 1.0 liczy na `double` |
-| xml2duckgo | mantysa dla DuckDB | **nie teraz**: potrzebuje jednej konwersji, nie rachunku |
+| goslogicgo | `run.Decimal`, `big.Int`, 174 lines | **yes**, prepared on the local branch `godecimalgo`; tests pass |
+| gosformgo | `sform.Decimal`, `int64`, 167 lines, public API | **yes**, together with goslogicgo; this removes the bug where the two meet. Trial on a copy: only the tests of the former limit and of the ban on dependencies fail |
+| goeinvoicego | `en16931.Decimal`, `int64`, 127 lines | **yes**, before the first release: `Units`, `Equal`, `Scale` have counterparts here; the limit of 18 digits must stay when reading |
+| gonbpratesgo | `nbprates.Decimal`, `int64`, 114 lines | **yes**, before the first release; the decimal comma and the limit of 8 places stay when reading |
+| goksefgo (`controls/`) | currency conversion in `toPLN` on `big.Int` | **yes, alongside** other work: `Mul` and `Round` |
+| goxsdgo | `internal/datatypes`, 275 lines, the same design | **maybe**: the type is internal and tuned; only if a measurement of validation shows no loss |
+| goxpath3go | `xpath3.dec`, 271 lines, limit of 4096 digits | **maybe**, after goxsdgo; rounding half up (`fn:round`) has to be added |
+| gopasgo | `Currency` | **no**: it is the Delphi type with 4 places and its own overflow |
+| goxsltgo | `format-number` | **no**: XSLT 1.0 computes on `double` |
+| xml2duckgo | mantissa for DuckDB | **not now**: it needs one conversion, not arithmetic |

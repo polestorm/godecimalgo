@@ -11,13 +11,13 @@ import (
 
 // Decimal is an exact decimal number. The zero value is 0.
 type Decimal struct {
-	// Dwie równe liczby spoza int64 mają różne wskaźniki, więc == dawałoby zły wynik; to pole sprawia, że się
-	// nie kompiluje. Stoi na początku, bo na końcu powiększałoby strukturę.
+	// Two equal numbers outside int64 hold different pointers, so == would give a wrong answer; this field makes
+	// it fail to compile. It comes first, because at the end it would make the struct larger.
 	_ [0]func()
-	// small to współczynnik, gdy mieści się w int64; wtedy i tylko wtedy large jest nil. Jedna wartość
-	// z daną skalą ma więc jedną reprezentację.
+	// small is the coefficient when it fits an int64; then, and only then, large is nil. A value with a given
+	// scale therefore has one representation.
 	small int64
-	large *big.Int // tylko do odczytu po utworzeniu: kopie liczby współdzielą go
+	large *big.Int // read-only once created: copies of the number share it
 	scale int      // >= 0
 }
 
@@ -55,14 +55,14 @@ func checkScale(scale int) {
 	}
 }
 
-// checkRounding odrzuca wartość spoza stałych: inaczej Round i Quo różniłyby się dla niej po cichu.
+// checkRounding rejects a value outside the constants: otherwise Round and Quo would silently disagree on it.
 func checkRounding(r Rounding) {
 	if r > Truncate {
 		panic("decimal: unknown rounding")
 	}
 }
 
-// addScales dodaje dwie skale nieujemne; przepełnienie int dałoby skalę ujemną.
+// addScales adds two non-negative scales; an int overflow would give a negative scale.
 func addScales(a, b int) int {
 	if a > math.MaxInt-b {
 		panic("decimal: scale overflow")
@@ -70,7 +70,7 @@ func addScales(a, b int) int {
 	return a + b
 }
 
-// fromBig przejmuje c: wywołujący już go nie zmienia.
+// fromBig takes over c: the caller no longer changes it.
 func fromBig(c *big.Int, scale int) Decimal {
 	if c.IsInt64() {
 		return Decimal{small: c.Int64(), scale: scale}
@@ -93,7 +93,7 @@ func Parse(s string) (Decimal, error) {
 		return Decimal{}, ErrSyntax
 	}
 	d := Decimal{scale: len(frac)}
-	if len(strings.TrimLeft(whole, "0"))+len(frac) <= 18 { // 18 cyfr zawsze mieści się w int64
+	if len(strings.TrimLeft(whole, "0"))+len(frac) <= 18 { // 18 digits always fit an int64
 		for _, part := range [2]string{whole, frac} {
 			for i := range len(part) {
 				d.small = d.small*10 + int64(part[i]-'0')
@@ -138,7 +138,7 @@ func (d Decimal) Unscaled() (int64, bool) { return d.small, d.large == nil }
 // BigUnscaled returns the coefficient as a new big.Int.
 func (d Decimal) BigUnscaled() *big.Int { return new(big.Int).Set(d.coef()) }
 
-// coef zwraca współczynnik tylko do odczytu.
+// coef returns the coefficient, read-only.
 func (d Decimal) coef() *big.Int {
 	if d.large != nil {
 		return d.large
@@ -245,7 +245,7 @@ func (d Decimal) Round(places int, r Rounding) Decimal {
 		}
 		return fromBig(d.at(places), places)
 	}
-	if places < 0 && d.scale > math.MaxInt+places { // d.scale - places nie mieści się w int
+	if places < 0 && d.scale > math.MaxInt+places { // d.scale - places does not fit an int
 		panic("decimal: scale overflow")
 	}
 	drop := d.scale - places
@@ -273,8 +273,8 @@ func (d Decimal) Round(places int, r Rounding) Decimal {
 	return fromBig(c, places)
 }
 
-// up mówi, czy iloraz q z resztą rest z dzielenia przez unit trzeba odsunąć od zera; |rest| < unit <= 10^18,
-// więc podwojenie reszty mieści się w int64.
+// up says whether the quotient q, with the remainder rest of a division by unit, moves away from zero;
+// |rest| < unit <= 10^18, so twice the remainder fits an int64.
 func up(rest, unit, q int64, r Rounding) bool {
 	twice := 2 * max(rest, -rest)
 	switch r {
@@ -286,7 +286,7 @@ func up(rest, unit, q int64, r Rounding) bool {
 	return false
 }
 
-// quo dzieli i zaokrągla; wynik jest nową liczbą.
+// quo divides and rounds; the result is a new number.
 func quo(num, den *big.Int, r Rounding) *big.Int {
 	q, rest := new(big.Int).QuoRem(num, den, new(big.Int))
 	if rest.Sign() == 0 || r == Truncate {
@@ -340,7 +340,7 @@ func (d Decimal) Normalize() Decimal {
 	if d.scale == 0 {
 		return d
 	}
-	// zera liczymy w zapisie: dzielenie po jednej cyfrze byłoby kwadratowe
+	// count the zeros in the text: dividing one digit at a time would be quadratic
 	text := d.large.Text(10)
 	drop := min(len(text)-len(strings.TrimRight(text, "0")), d.scale)
 	if drop == 0 {
@@ -371,7 +371,7 @@ func (d Decimal) Units(places int) (int64, bool) {
 // Float64 returns the nearest binary floating-point number, for charts and the like. Do not compute money with
 // it. A number too large for a float64 gives an infinity.
 func (d Decimal) Float64() float64 {
-	f, _ := strconv.ParseFloat(d.String(), 64) // błąd to tylko przekroczenie zakresu: wtedy f jest nieskończone
+	f, _ := strconv.ParseFloat(d.String(), 64) // the only error is out of range, and then f is infinite
 	return f
 }
 
@@ -411,7 +411,7 @@ func (d *Decimal) UnmarshalText(text []byte) error {
 	return nil
 }
 
-// smallAt zwraca współczynnik przy skali nie mniejszej niż własna, gdy mieści się w int64.
+// smallAt returns the coefficient at a scale not below its own, when it fits an int64.
 func (d Decimal) smallAt(scale int) (int64, bool) {
 	k := scale - d.scale
 	switch {
@@ -425,7 +425,7 @@ func (d Decimal) smallAt(scale int) (int64, bool) {
 	return mul(d.small, tens[k])
 }
 
-// at zwraca współczynnik przy skali nie mniejszej niż własna, tylko do odczytu.
+// at returns the coefficient at a scale not below its own, read-only.
 func (d Decimal) at(scale int) *big.Int {
 	if scale == d.scale {
 		return d.coef()
@@ -433,7 +433,7 @@ func (d Decimal) at(scale int) *big.Int {
 	return new(big.Int).Mul(d.coef(), pow10(scale-d.scale))
 }
 
-// mul mnoży i mówi, czy wynik mieści się w int64.
+// mul multiplies and says whether the product fits an int64.
 func mul(a, b int64) (int64, bool) {
 	hi, lo := bits.Mul64(magnitude(a), magnitude(b))
 	switch {
@@ -454,7 +454,7 @@ func magnitude(v int64) uint64 {
 
 var one = big.NewInt(1)
 
-// tens to potęgi dziesięciu, które mieszczą się w int64.
+// tens holds the powers of ten that fit an int64.
 var tens = func() (t [19]int64) {
 	t[0] = 1
 	for i := 1; i < len(t); i++ {

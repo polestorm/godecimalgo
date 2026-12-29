@@ -7,7 +7,7 @@ import (
 
 var number = regexp.MustCompile(`^[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)$`)
 
-// FuzzParse: Parse przyjmuje dokładnie teksty opisane wyrażeniem, a zapis przyjętej liczby czyta się tak samo.
+// FuzzParse: Parse accepts exactly the texts the expression describes, and an accepted number reads back the same.
 // REQ: DEC-001 DEC-002
 func FuzzParse(f *testing.F) {
 	for _, s := range []string{"", "0", "-0.00", "+1.5", "5.", ".5", ".", "1e5", "9223372036854775808", "-9223372036854775808", "1\n", "00000000000000000000001.0"} {
@@ -28,7 +28,7 @@ func FuzzParse(f *testing.F) {
 	})
 }
 
-// FuzzArithmetic porównuje wszystkie działania z rachunkiem na ułamkach.
+// FuzzArithmetic checks every operation against arithmetic on fractions.
 // REQ: DEC-003 DEC-004 DEC-005 DEC-006
 func FuzzArithmetic(f *testing.F) {
 	f.Add("1.50", "-3", int8(2), uint8(0))

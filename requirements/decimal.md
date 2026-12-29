@@ -1,18 +1,18 @@
-# Liczba dziesiętna
+# Decimal number
 
-Status: przyjęte
+Status: accepted
 
-| Id | Wymaganie |
+| Id | Requirement |
 |---|---|
-| DEC-001 | `Parse` przyjmuje dokładnie: opcjonalny znak, cyfry ASCII, opcjonalną kropkę, co najmniej jedną cyfrę; każdy inny tekst daje `ErrSyntax`. |
-| DEC-002 | `String` pisze wszystkie cyfry skali; `Parse` czyta ten zapis z powrotem jako tę samą liczbę z tą samą skalą. |
-| DEC-003 | Dodawanie, odejmowanie, mnożenie i zmiana znaku są dokładne dla każdej długości liczby. |
-| DEC-004 | `Quo` i `Round` dają dokładnie podaną liczbę miejsc, zaokrągloną podanym sposobem. |
-| DEC-005 | `Normalize` nie zmienia wartości i daje najmniejszą skalę. |
-| DEC-006 | `Cmp`, `Equal` i `Sign` zależą od wartości, nie od skali. |
-| DEC-007 | `Units`, `Int64` i `Unscaled` mówią, kiedy wynik nie jest dokładny albo się nie mieści. |
-| DEC-008 | Liczba nie zmienia się po utworzeniu, także przez `big.Int`, który przyjęła albo oddała. |
-| DEC-009 | W JSON liczba jest tekstem i wraca bez straty; zły tekst nie zmienia zmiennej. |
-| DEC-010 | Dzielenie przez zero, ujemna skala, sposób zaokrąglenia spoza stałych `Rounding` i skala, która nie mieści się w `int`, to panika. |
-| DEC-011 | Działania na liczbach mieszczących się w `int64` nie przydzielają pamięci. |
-| DEC-012 | Operator `==` na liczbach się nie kompiluje; ta sama wartość z tą samą skalą ma jedną reprezentację, także dla `reflect.DeepEqual`. |
+| DEC-001 | `Parse` accepts exactly: an optional sign, ASCII digits, an optional point, at least one digit; any other text gives `ErrSyntax`. |
+| DEC-002 | `String` writes all the digits of the scale; `Parse` reads that text back as the same number with the same scale. |
+| DEC-003 | Addition, subtraction, multiplication and negation are exact for numbers of any length. |
+| DEC-004 | `Quo` and `Round` give exactly the given number of places, rounded the given way. |
+| DEC-005 | `Normalize` does not change the value and gives the smallest scale. |
+| DEC-006 | `Cmp`, `Equal` and `Sign` depend on the value, not on the scale. |
+| DEC-007 | `Units`, `Int64` and `Unscaled` say when the result is not exact or does not fit. |
+| DEC-008 | A number does not change once created, also through a `big.Int` it took or gave away. |
+| DEC-009 | In JSON a number is a text and comes back without loss; a bad text leaves the variable unchanged. |
+| DEC-010 | A division by zero, a negative scale, a rounding outside the `Rounding` constants and a scale that does not fit an `int` panic. |
+| DEC-011 | Operations on numbers that fit an `int64` do not allocate. |
+| DEC-012 | The operator `==` on decimals does not compile; the same value with the same scale has one representation, also for `reflect.DeepEqual`. |

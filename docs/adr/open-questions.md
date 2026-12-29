@@ -1,8 +1,8 @@
-# Pytania otwarte
+# Open questions
 
-| # | Pytanie | Przyjęto tymczasowo |
+| # | Question | Assumed for now |
 |---|---|---|
-| 1 | Czy README ma dostać tabelę porównania z innymi bibliotekami dziesiętnymi? | nie (ADR 0001 pkt 7) |
-| 2 | Czy goxsdgo i goxpath3go mają przejść na ten typ? | rozstrzyga pomiar (ADR 0002) |
-| 3 | Czy dać `UnmarshalJSON`, które dla liczby JSON bez cudzysłowu (`19.90`) zwraca `ErrSyntax` zamiast ogólnego błędu `encoding/json`? Przyjmowanie takich liczb to zmiana kontraktu (wykładnik `1e2` jest poprawnym JSON-em, a nie `xs:decimal`). Przegląd 2026-12-28. | nie, przed 1.0 do decyzji; kontrakt „JSON jako tekst” zostaje |
-| 4 | Czy dodać benchmarki ścieżki `int64` i `staticcheck` w CI? Przegląd 2026-12-28. | nie; DEC-011 pilnuje przydziałów, README nie podaje liczb |
+| 1 | Should the README get a comparison table with other decimal libraries? | no (ADR 0001 item 7) |
+| 2 | Should goxsdgo and goxpath3go move to this type? | a measurement decides (ADR 0002) |
+| 3 | Should there be an `UnmarshalJSON` that returns `ErrSyntax` for a JSON number without quotes (`19.90`) instead of the generic `encoding/json` error? Accepting such numbers changes the contract (the exponent `1e2` is valid JSON but not `xs:decimal`). Code review 2026-12-28. | no, to decide before 1.0; the contract "JSON as text" stays |
+| 4 | Should there be benchmarks of the `int64` path and `staticcheck` in CI? Code review 2026-12-28. | no; DEC-011 guards allocations, and the README gives no numbers |

@@ -1,9 +1,9 @@
-# Wymagania
+# Requirements
 
-Każde wymaganie ma stały identyfikator i co najmniej jeden test z komentarzem `// REQ: ID`; pilnuje tego
-`internal/project`. Plik ma status `szkic` albo `przyjęte`.
+Each requirement has a fixed identifier and at least one test with the comment `// REQ: ID`; `internal/project`
+checks this. A file has the status `draft`, `accepted` or `withdrawn`.
 
-| Przedrostek | Plik | Zakres |
+| Prefix | File | Scope |
 |---|---|---|
-| `DEC` | `decimal.md` | liczba dziesiętna |
-| `API` | `repository.md` | układ repozytorium, zależności, kody błędów |
+| `DEC` | `decimal.md` | the decimal number |
+| `API` | `repository.md` | repository layout, dependencies, error codes |

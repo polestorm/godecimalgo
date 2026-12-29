@@ -1,10 +1,10 @@
-# Repozytorium
+# Repository
 
-Status: przyjęte
+Status: accepted
 
-| Id | Wymaganie |
+| Id | Requirement |
 |---|---|
-| API-001 | Każde przyjęte wymaganie ma test, a każde odwołanie `REQ:` wskazuje istniejące wymaganie. |
-| API-002 | W katalogu głównym leżą tylko `LICENSE`, `NOTICE`, `README.md`, `go.mod`; `go.mod` ma `go 1.26` i żadnej zależności. |
-| API-003 | Pakiet importuje tylko bibliotekę standardową, bez `os`, `net`, `syscall`, `unsafe`, `plugin` i cgo. |
-| API-004 | Każdy kod błędu z kodu jest w `docs/errors.md`. |
+| API-001 | Every accepted requirement has a test, and every `REQ:` reference names an existing requirement. |
+| API-002 | The root directory holds only `LICENSE`, `NOTICE`, `README.md`, `go.mod`; `go.mod` has `go 1.26` and no dependency. |
+| API-003 | The package imports only the standard library, without `os`, `net`, `syscall`, `unsafe`, `plugin` and cgo. |
+| API-004 | Every error code in the code is in `docs/errors.md`. |

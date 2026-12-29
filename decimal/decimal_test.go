@@ -40,7 +40,7 @@ func TestParse(t *testing.T) {
 	MustParse("x")
 }
 
-// check pilnuje niezmiennika: współczynnik jest duży tylko wtedy, gdy nie mieści się w int64.
+// check guards the invariant: the coefficient is large only when it does not fit an int64.
 func check(t *testing.T, d Decimal) {
 	t.Helper()
 	if d.scale < 0 || d.large != nil && (d.large.IsInt64() || d.small != 0) {
@@ -137,7 +137,7 @@ func TestQueries(t *testing.T) {
 	}
 }
 
-// Liczba nie zmienia się przez zmianę tego, co przyjęła albo oddała.
+// A number does not change when what it took or gave away changes.
 // REQ: DEC-008
 func TestImmutable(t *testing.T) {
 	c, _ := new(big.Int).SetString("123456789012345678901234567890", 10)
@@ -158,8 +158,8 @@ func TestImmutable(t *testing.T) {
 	}
 }
 
-// Operator == na liczbach się nie kompiluje, a reflect.DeepEqual widzi tę samą wartość z tą samą skalą jako
-// równą niezależnie od drogi, którą powstała.
+// The operator == does not compile on decimals, and reflect.DeepEqual sees the same value with the same scale as
+// equal, whichever way it was made.
 // REQ: DEC-012
 func TestComparison(t *testing.T) {
 	if reflect.TypeFor[Decimal]().Comparable() {
@@ -225,7 +225,7 @@ func TestPanics(t *testing.T) {
 	}
 }
 
-// Liczby do 18 cyfr liczy się bez przydziału pamięci.
+// Numbers of up to 18 digits are computed without allocating.
 // REQ: DEC-011
 func TestSmallDoesNotAllocate(t *testing.T) {
 	a, b := MustParse("1234567.89"), MustParse("-0.125")
@@ -238,7 +238,7 @@ func TestSmallDoesNotAllocate(t *testing.T) {
 	}
 }
 
-// random daje liczby skupione wokół granicy int64, gdzie zmienia się reprezentacja.
+// random gives numbers gathered around the limits of int64, where the representation changes.
 func random(r *rand.Rand) Decimal {
 	c := big.NewInt(r.Int64())
 	switch r.IntN(4) {
@@ -274,7 +274,7 @@ func rat(d Decimal) *big.Rat {
 	return v
 }
 
-// compareWithRationals porównuje działania z niezależnym rachunkiem na ułamkach math/big.Rat.
+// compareWithRationals checks the operations against independent arithmetic on math/big.Rat fractions.
 func compareWithRationals(t *testing.T, a, b Decimal, places int, mode Rounding) {
 	t.Helper()
 	x, y := rat(a), rat(b)
@@ -313,7 +313,7 @@ func compareWithRationals(t *testing.T, a, b Decimal, places int, mode Rounding)
 	}
 }
 
-// roundRat zaokrągla z definicji: podłoga wartości bezwzględnej i porównanie reszty z połową.
+// roundRat rounds by the definition: the floor of the absolute value, then the remainder compared with a half.
 func roundRat(v *big.Rat, places int, mode Rounding) *big.Rat {
 	unit := new(big.Rat).SetInt(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(max(places, -places))), nil))
 	if places < 0 {

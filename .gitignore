@@ -1,7 +1,7 @@
 .DS_Store
 /.claude/*
 !/.claude/CLAUDE.md
-# wyniki robocze narzędzi
+# working output of tools
 /out/
-# lokalna przestrzeń robocza
+# local workspace
 /.work/

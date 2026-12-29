@@ -29,7 +29,7 @@ func TestLayout(t *testing.T) {
 	}
 }
 
-// sources zwraca pliki pakietu bez testów.
+// sources returns the files of the package, without the tests.
 func sources(t *testing.T) []string {
 	files, _ := filepath.Glob("decimal/*.go")
 	files = slices.DeleteFunc(files, func(f string) bool { return strings.HasSuffix(f, "_test.go") })
